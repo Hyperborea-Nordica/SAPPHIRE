@@ -1,0 +1,38 @@
+# Makefile for Sapphire Stream Cipher (GCC/Windows)
+# Adapted for modern GCC compiler from original Borland C++ Makefile
+
+# Compiler settings
+CXX = g++
+CXXFLAGS = -Wall -O2 -std=c++98
+TARGET = sapphire.exe
+SRCDIR = .
+OBJDIR = .
+
+# Source files
+SOURCES = SAPPTEST.CPP SAPPHIRE.CPP
+OBJECTS = $(OBJDIR)/SAPPTEST.o $(OBJDIR)/SAPPHIRE.o
+HEADERS = SAPPHIRE.H
+
+# Default target
+all: $(TARGET)
+
+# Link executable
+$(TARGET): $(OBJECTS)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJECTS)
+
+# Compile object files
+$(OBJDIR)/SAPPTEST.o: $(SRCDIR)/SAPPTEST.CPP $(HEADERS)
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/SAPPTEST.CPP -o $(OBJDIR)/SAPPTEST.o
+
+$(OBJDIR)/SAPPHIRE.o: $(SRCDIR)/SAPPHIRE.CPP $(HEADERS)
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/SAPPHIRE.CPP -o $(OBJDIR)/SAPPHIRE.o
+
+# Clean build artifacts
+clean:
+	del /Q $(OBJECTS) $(TARGET) 2>nul || rm -f $(OBJECTS) $(TARGET)
+
+# Rebuild
+rebuild: clean all
+
+# Phony targets
+.PHONY: all clean rebuild
